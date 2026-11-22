@@ -78,7 +78,7 @@ async function searchCity() {
 	}
 }
 
-async function sendAnApiCallForSpecificCity(latitude, longitude) {
+async function sendAnApiCallForSpecificCity(latitude, longitude, name) {
 	console.log("sendAnApiCallForSpecificCity", latitude, longitude);
 	const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&models=metno_seamless&current=weather_code,temperature_2m,wind_speed_10m&forecast_days=1&wind_speed_unit=ms`;
 	try {
@@ -100,7 +100,7 @@ async function sendAnApiCallForSpecificCity(latitude, longitude) {
 			windSpeed
 		);
 		console.log(weatherCondition);
-		text.textContent = `The current temperature in ${inputField.value} is ${temperature}° Celsius, the wind speed is ${windSpeed}m/s. ${weatherCondition}`;
+		text.textContent = `The current temperature in ${name} is ${temperature}° Celsius, the wind speed is ${windSpeed}m/s. ${weatherCondition}`;
 	} catch (error) {
 		console.error(error.message);
 	}
@@ -177,7 +177,11 @@ function createSearchResult(city) {
 	btn.addEventListener("click", async function () {
 		loader.classList.remove("hidden");
 		dropdownSuggestionsDiv.classList.add("hidden");
-		await sendAnApiCallForSpecificCity(city.latitude, city.longitude);
+		await sendAnApiCallForSpecificCity(
+			city.latitude,
+			city.longitude,
+			city.name
+		);
 		weatherDiv.classList.remove("hidden");
 	});
 }
