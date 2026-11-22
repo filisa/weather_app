@@ -48,11 +48,10 @@ footer {
 	margin: 0;
 	padding: 20px;
 	font-size: 2rem;
-	border-radius: 10px;
-	border: 2px solid purple;
+	border-radius: 10px 10px 0 0;
+	border: 1px solid rgba(25, 26, 108, 0.508);
 	background-color: #9198e5;
 	cursor: pointer;
-	width: 80vw;
 	font-family: "Bellota", system-ui, "Lucida Sans", Verdana, sans-serif;
 }
 
@@ -60,8 +59,9 @@ footer {
 	color: rgb(107, 97, 97);
 }
 
-.input:focus {
-	border: 2px solid purple;
+.input[type="text"]:focus {
+	border: none;
+	background-color: #9198e5;
 }
 
 .cities {
@@ -130,7 +130,6 @@ footer {
 	border-radius: 0 0 30px 30px;
 	color: rgb(32, 31, 31);
 	margin: 0;
-	width: 90vw;
 }
 
 .city_button {
@@ -184,6 +183,26 @@ footer {
 	}
 	.text {
 		font-size: 1rem;
+	}
+	.input {
+		width: 80vw;
+	}
+	.card {
+		width: 20vw;
+		height: 20vw;
+	}
+}
+/* desktop */
+@media (min-width: 450px) {
+	.input {
+		width: 500px;
+	}
+	.card {
+		width: 200px;
+		height: 200px;
+	}
+	.dropdown_suggestions_div {
+		width: 100%;
 	}
 }
 
