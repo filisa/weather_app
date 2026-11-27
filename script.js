@@ -137,8 +137,25 @@ function renderData(temperature, weatherCode, weatherCondition, windSpeed) {
 		case 3:
 			image.src = "images/cloudy.svg";
 			break;
+		case 45:
+			image.src = "images/fog.svg";
+			break;
 		case 51:
 			image.src = "images/rainy.svg";
+			break;
+		case 71:
+		case 73:
+		case 75:
+		case 77:
+		case 85:
+		case 86:
+			image.src = "images/snow.svg";
+			break;
+		case 95:
+		case 96:
+		case 97:
+		case 99:
+			image.src = "images/thunder.svg";
 			break;
 		default:
 			image.src = "images/progress.svg";
