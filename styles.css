@@ -145,6 +145,10 @@ footer {
 	background-color: #e6646460;
 }
 
+#location_status {
+	min-height: 0.6rem;
+}
+
 .loader {
 	position: absolute;
 	top: 20%;
@@ -209,4 +213,10 @@ footer {
 .error-message {
 	font-size: 1rem;
 	color: red;
+}
+
+#current_location {
+	padding: 0;
+	margin: 0;
+	font-size: 1.5rem;
 }

@@ -2,7 +2,9 @@
 
 A browser-based weather app. Enter a city name to look up its current weather
 using the [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api)
-and [Forecast API](https://open-meteo.com/en/docs).
+and [Forecast API](https://open-meteo.com/en/docs). It can also use the browser's
+Geolocation API to get weather for your current location after you grant
+permission.
 
 ## Features
 
@@ -13,7 +15,9 @@ and [Forecast API](https://open-meteo.com/en/docs).
   summary sentence.
 - Shows a weather icon for clear, mainly clear, partly cloudy, overcast, and
   light drizzle conditions.
-- Uses the Open-Meteo APIs without an API key or third-party dependencies.
+- Uses Open-Meteo for weather data and BigDataCloud for reverse geocoding.
+- Includes a web app manifest, requests location-based weather on page load, and
+  displays the detected city when using geolocation.
 
 ## Getting Started
 
@@ -32,8 +36,12 @@ You can also use the VS Code **Live Server** extension.
 
 ## Using the App
 
-Type a city name into the input field. The app starts looking up the city as the
-input changes, then requests its current weather and displays the results.
+On page load, the app requests your location and, if you allow access, uses
+reverse geocoding to display the city and local weather. If no city name is
+available, it displays the coordinates instead. The location label is hidden
+when you start a city search. You can type a city name into the input field to
+look up its weather. Geolocation requires a secure context (HTTPS or localhost).
+The web app manifest describes the app; it does not grant access to browser APIs.
 
 ## Project Structure
 
@@ -47,6 +55,7 @@ weather_app/
 │   ├── snow.png
 │   ├── sun.svg
 │   └── thunder.svg
+├── manifest.webmanifest # Web app metadata and icon
 ├── codes.json    # Weather-code descriptions
 ├── index.html    # App page
 ├── script.js     # City lookup, weather requests, and rendering
@@ -76,6 +85,7 @@ weather_app/
 ## Credits
 
 - Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)
+- Reverse geocoding by [BigDataCloud](https://www.bigdatacloud.com/)
 - Created by [Margarita (filisa)](https://github.com/filisa)
 
 ## Data License

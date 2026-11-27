@@ -6,6 +6,8 @@
 		<title>Weather App</title>
 
 		<meta name="description" content="Weather app homepage" />
+		<meta name="theme-color" content="#201f1f" />
+		<link rel="manifest" href="manifest.webmanifest" />
 		<link rel="stylesheet" href="styles.css" />
 		<link rel="icon" href="images/cloudy.svg" />
 		<link rel="preload" href="images/progress.svg" as="image" />
@@ -34,6 +36,8 @@
 					id="dropdown_suggestions_div"
 				></div>
 			</div>
+			<p id="location_status" role="status" aria-live="polite"></p>
+			<p id="current_location" class="hidden"></p>
 			<div id="weather_div" class="weather_div">
 				<div id="weather_condition" class="card"></div>
 				<div id="temperature" class="card"></div>

@@ -8,20 +8,27 @@ const dropdownSuggestionsDiv = document.getElementById(
 	"dropdown_suggestions_div"
 );
 const main = document.getElementById("main");
+const locationStatus = document.getElementById("location_status");
+const currentLocation = document.getElementById("current_location");
 
 const loader = document.getElementById("loader");
 loader.classList.add("hidden");
 weatherDiv.classList.add("hidden");
 dropdownSuggestionsDiv.classList.add("hidden");
 let delayForTyping;
+let citySearchStarted = false;
 
 //if you start typing in input field it will start looking for cities
 inputField.addEventListener("input", async function () {
+	text.textContent = "";
+	citySearchStarted = true;
 	clearTimeout(delayForTyping);
+	currentLocation.classList.add("hidden");
 	const errorMessage = document.querySelector(".error-message");
 	if (errorMessage) {
 		main.removeChild(errorMessage);
 	}
+	locationStatus.textContent = "";
 	weatherDiv.classList.add("hidden");
 	delayForTyping = setTimeout(async () => {
 		if (inputField.value.length === 0) {
@@ -79,13 +86,11 @@ async function searchCity() {
 }
 
 async function sendAnApiCallForSpecificCity(latitude, longitude, name) {
-	console.log("sendAnApiCallForSpecificCity", latitude, longitude);
 	const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&models=metno_seamless&current=weather_code,temperature_2m,wind_speed_10m&forecast_days=1&wind_speed_unit=ms`;
 	try {
 		const response = await fetch(url);
 		if (!response.ok) {
 			throw new Error(`Response status: ${response.status}`);
-			//render error message
 		}
 		const result = await response.json();
 		const temperature = Math.round(result.current.temperature_2m);
@@ -101,8 +106,15 @@ async function sendAnApiCallForSpecificCity(latitude, longitude, name) {
 		);
 		console.log(weatherCondition);
 		text.textContent = `The current temperature in ${name} is ${temperature}° Celsius, the wind speed is ${windSpeed}m/s. ${weatherCondition}`;
+		locationStatus.textContent = "";
+		return true;
 	} catch (error) {
-		console.error(error.message);
+		console.error("Could not load weather data:", error);
+		locationStatus.textContent =
+			"Could not load weather data. Please try again.";
+		loader.classList.add("hidden");
+		text.textContent = "";
+		return false;
 	}
 }
 
@@ -175,13 +187,92 @@ function createSearchResult(city) {
 	div.appendChild(cityEl);
 	const btn = document.getElementById(`${city.id}`);
 	btn.addEventListener("click", async function () {
+		citySearchStarted = true;
+		currentLocation.classList.add("hidden");
 		loader.classList.remove("hidden");
 		dropdownSuggestionsDiv.classList.add("hidden");
-		await sendAnApiCallForSpecificCity(
+		const loaded = await sendAnApiCallForSpecificCity(
 			city.latitude,
 			city.longitude,
 			city.name
 		);
-		weatherDiv.classList.remove("hidden");
+		if (loaded) {
+			weatherDiv.classList.remove("hidden");
+		}
 	});
+}
+
+async function getLocationName(latitude, longitude) {
+	const params = new URLSearchParams({
+		latitude: latitude.toString(),
+		longitude: longitude.toString(),
+		localityLanguage: "en"
+	});
+	const response = await fetch(
+		`https://api.bigdatacloud.net/data/reverse-geocode-client?${params}`
+	);
+	if (!response.ok) {
+		throw new Error(`Reverse geocoding failed: ${response.status}`);
+	}
+	const result = await response.json();
+	return (
+		result.locality ||
+		result.city ||
+		result.principalSubdivision ||
+		result.countryName
+	);
+}
+
+if (!("geolocation" in navigator)) {
+	locationStatus.textContent = "Geolocation is not available in this browser.";
+} else {
+	locationStatus.textContent = "Getting your location...";
+	loader.classList.remove("hidden");
+	navigator.geolocation.getCurrentPosition(
+		async (position) => {
+			if (citySearchStarted) {
+				loader.classList.add("hidden");
+				return;
+			}
+			const { latitude, longitude } = position.coords;
+			let locationName;
+			try {
+				locationName = await getLocationName(latitude, longitude);
+			} catch (error) {
+				console.error("Could not determine city from location:", error);
+			}
+			if (citySearchStarted) {
+				loader.classList.add("hidden");
+				return;
+			}
+			currentLocation.textContent = locationName
+				? `Your current location: ${locationName}`
+				: `Your current location: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+			currentLocation.classList.remove("hidden");
+			const loaded = await sendAnApiCallForSpecificCity(
+				latitude,
+				longitude,
+				locationName || "your location"
+			);
+			if (loaded) {
+				weatherDiv.classList.remove("hidden");
+			}
+		},
+		(error) => {
+			loader.classList.add("hidden");
+			if (error.code === error.PERMISSION_DENIED) {
+				locationStatus.textContent =
+					"Location permission was denied. Allow location access in your browser to see local weather.";
+			} else if (error.code === error.POSITION_UNAVAILABLE) {
+				locationStatus.textContent = "Your location could not be determined.";
+			} else if (error.code === error.TIMEOUT) {
+				locationStatus.textContent =
+					"The location request timed out. Please try again.";
+			} else {
+				locationStatus.textContent =
+					"Could not get your location. Please try again.";
+			}
+		},
+		{ timeout: 10000 }
+	);
 }

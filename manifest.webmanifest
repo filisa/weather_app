@@ -1,0 +1,17 @@
+{
+	"name": "Weather App",
+	"short_name": "Weather",
+	"description": "Current weather for a searched city or your location.",
+	"start_url": "./",
+	"scope": "./",
+	"display": "standalone",
+	"background_color": "#201f1f",
+	"theme_color": "#201f1f",
+	"icons": [
+		{
+			"src": "images/cloudy.svg",
+			"sizes": "any",
+			"type": "image/svg+xml"
+		}
+	]
+}
