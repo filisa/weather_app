@@ -22,10 +22,10 @@
 	<body>
 		<main id="main">
 			<h1>Weather app</h1>
+
 			<image class="loader" id="loader" src="images/progress.svg"></image>
 			<div class="dropdown" id="dropdown">
 				<input
-					autofocus
 					class="input"
 					id="input_field"
 					type="text"
@@ -36,15 +36,17 @@
 					id="dropdown_suggestions_div"
 				></div>
 			</div>
-			<p id="location_status" role="status" aria-live="polite"></p>
-			<p id="current_location" class="hidden"></p>
-			<div id="weather_div" class="weather_div">
-				<div id="weather_condition" class="card"></div>
-				<div id="temperature" class="card"></div>
-				<div id="wind" class="card"></div>
+			<div class="weather-info">
+				<p id="location_status" role="status" aria-live="polite"></p>
+				<p id="current_location" class="hidden"></p>
+				<div id="weather_div" class="weather_div">
+					<div id="weather_condition" class="card"></div>
+					<div id="temperature" class="card"></div>
+					<div id="wind" class="card"></div>
+				</div>
+				<p id="text"></p>
+				<p id="short_description"></p>
 			</div>
-			<p id="text"></p>
-			<p id="short_description"></p>
 		</main>
 		<footer>Made by © Margarita Nikulina | 2026</footer>
 	</body>

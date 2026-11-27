@@ -166,7 +166,6 @@ function renderData(temperature, weatherCode, weatherCondition, windSpeed) {
 	const temperatureText = document.createElement("span");
 	temperatureText.classList.add("text");
 	temperatureDiv.appendChild(temperatureText);
-	temperatureText.textContent = "Temp.";
 	loader.classList.add("hidden");
 }
 
@@ -188,6 +187,7 @@ function createSearchResult(city) {
 	const btn = document.getElementById(`${city.id}`);
 	btn.addEventListener("click", async function () {
 		citySearchStarted = true;
+		inputField.value = city.name;
 		currentLocation.classList.add("hidden");
 		loader.classList.remove("hidden");
 		dropdownSuggestionsDiv.classList.add("hidden");
@@ -249,6 +249,7 @@ if (!("geolocation" in navigator)) {
 				? `Your current location: ${locationName}`
 				: `Your current location: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
 			currentLocation.classList.remove("hidden");
+			currentLocation.classList.add("location");
 			const loaded = await sendAnApiCallForSpecificCity(
 				latitude,
 				longitude,

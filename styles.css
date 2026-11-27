@@ -27,6 +27,8 @@ main {
 
 h1 {
 	font-size: 3rem;
+	margin: 1vw;
+	padding: 1vw;
 }
 
 img {
@@ -45,23 +47,25 @@ footer {
 }
 
 .input {
+	color: #29292d;
 	margin: 0;
 	padding: 20px;
 	font-size: 2rem;
-	border-radius: 10px 10px 0 0;
-	border: 1px solid rgba(25, 26, 108, 0.508);
-	background-color: #9198e5;
+	border-radius: 30px;
+	border: 1px solid rgba(125, 125, 126, 0.631);
+	background-color: #2b2b2d;
 	cursor: pointer;
 	font-family: "Bellota", system-ui, "Lucida Sans", Verdana, sans-serif;
 }
 
 .input::placeholder {
-	color: rgb(107, 97, 97);
+	color: #9198e5;
 }
 
 .input[type="text"]:focus {
 	border: none;
 	background-color: #9198e5;
+	border-radius: 10px 10px 0 0;
 }
 
 .cities {
@@ -79,6 +83,9 @@ footer {
 }
 
 .weather_div {
+	background-color: #3d3e46;
+	padding: 4vw;
+	border-radius: 30px;
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;
@@ -93,8 +100,8 @@ footer {
 	flex-direction: column;
 	width: 20vw;
 	height: 20vw;
-	font-size: 2rem;
 	background-color: #9198e5;
+	box-shadow: 1px 0px 10px rgba(190, 170, 205, 0.881);
 	border-radius: 20px;
 	justify-content: center;
 	align-items: center;
@@ -146,7 +153,7 @@ footer {
 }
 
 #location_status {
-	min-height: 0.6rem;
+	min-height: 0.3rem;
 }
 
 .loader {
@@ -183,7 +190,7 @@ footer {
 	}
 
 	.temperature_info {
-		font-size: 1rem;
+		font-size: 2.3rem;
 	}
 	.text {
 		font-size: 1rem;
@@ -194,6 +201,12 @@ footer {
 	.card {
 		width: 20vw;
 		height: 20vw;
+		font-size: 4rem;
+	}
+	.weather-info {
+		margin: 2vw;
+		background-color: #2b2b2d;
+		border-radius: 30px;
 	}
 }
 /* desktop */
@@ -204,6 +217,7 @@ footer {
 	.card {
 		width: 200px;
 		height: 200px;
+		font-size: 3rem;
 	}
 	.dropdown_suggestions_div {
 		width: 100%;
@@ -217,6 +231,6 @@ footer {
 
 #current_location {
 	padding: 0;
-	margin: 0;
+	margin: 2vw;
 	font-size: 1.5rem;
 }
