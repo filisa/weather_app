@@ -1,3 +1,5 @@
+import { chooseWeatherIcon } from "./chooseWeatherIcon.js";
+
 export async function getForecast({
 	latitude,
 	longitude,
@@ -20,7 +22,8 @@ export async function getForecast({
 			temperatureMaxArray,
 			temperatureMinArray,
 			daysArray,
-			weatherConditionsArray
+			weatherConditionsArray,
+			0
 		);
 		// return (
 		// 	temperatureMaxArray,
@@ -38,7 +41,7 @@ export async function getForecast({
 	}
 }
 
-async function getDataFromAllArrays(
+export async function getDataFromAllArrays(
 	temperatureMaxArray,
 	temperatureMinArray,
 	daysArray,
@@ -53,10 +56,11 @@ async function getDataFromAllArrays(
 		const parsed = await response.json();
 		return parsed[code.toString()];
 	}
+	const weatherIcon = chooseWeatherIcon(weatherConditionsArray);
 	const weatherCondition = weatherIcon();
 	await getWeatherByCode(result.current.weather_code);
-	`   
-                        <div id="next_week_forecast" class="day">
+	document.querySelector("#next_week_forecast").innerHtml = `   
+                        <div class="day">
                             <p class="forecast_day" id="next_week_forecast__today__day">${day}</p>
                             <image
                                 src="${weatherCondition}"
@@ -80,31 +84,4 @@ async function getDataFromAllArrays(
                     </div>`;
 }
 
-const weatherIcon = function () {
-	switch (weatherCode) {
-		case 0:
-		case 1:
-			return "images/sun.svg";
-		case 2:
-		case 3:
-			return "images/cloudy.svg";
-		case 45:
-			return "images/fog.svg";
-		case 51:
-			return "images/rainy.svg";
-		case 71:
-		case 73:
-		case 75:
-		case 77:
-		case 85:
-		case 86:
-			return "images/snow.svg";
-		case 95:
-		case 96:
-		case 97:
-		case 99:
-			return "images/thunder.svg";
-		default:
-			return "images/progress.svg";
-	}
-};
+document.querySelector("#next_week_forecast").innerHtml = `Imhere`;

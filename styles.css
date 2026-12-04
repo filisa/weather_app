@@ -240,7 +240,7 @@ footer {
 /* next week forecast */
 
 .next_week_forecast {
-	height: 1000vw;
+	height: fit-content;
 	background-color: #2b2b2d;
 	width: 94vw;
 	margin: 2vw;
