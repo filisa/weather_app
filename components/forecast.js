@@ -49,7 +49,7 @@ async function getDataFromAllArrays(
 	let temperatureMin = temperatureMinArray[index];
 	let day = daysArray[index];
 	async function getWeatherByCode(code) {
-		const response = await fetch("./codes.json");
+		const response = await fetch("src/data/codes.json");
 		const parsed = await response.json();
 		return parsed[code.toString()];
 	}

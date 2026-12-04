@@ -1,5 +1,6 @@
-import { getLocation } from "./getLocation.js";
-import { getForecast } from "./forecast.js";
+import { getLocation } from "./components/getLocation.js";
+import { getForecast } from "./components/forecast.js";
+import { chooseWeatherIcon } from "./components/chooseWeatherIcon.js";
 
 const inputField = document.getElementById("input_field");
 const text = document.getElementById("text");
@@ -130,39 +131,7 @@ function renderData(temperature, weatherCode, weatherCondition, windSpeed) {
 	weatherConditionDiv.appendChild(image);
 	text.textContent = weatherCondition;
 	weatherConditionDiv.appendChild(text);
-	switch (weatherCode) {
-		case 0:
-		case 1:
-			image.src = "images/sun.svg";
-			break;
-		case 2:
-		case 3:
-			image.src = "images/cloudy.svg";
-			break;
-		case 45:
-			image.src = "images/fog.svg";
-			break;
-		case 51:
-			image.src = "images/rainy.svg";
-			break;
-		case 71:
-		case 73:
-		case 75:
-		case 77:
-		case 85:
-		case 86:
-			image.src = "images/snow.svg";
-			break;
-		case 95:
-		case 96:
-		case 97:
-		case 99:
-			image.src = "images/thunder.svg";
-			break;
-		default:
-			image.src = "images/progress.svg";
-			console.log("No weather data. ");
-	}
+	chooseWeatherIcon(image, weatherCode);
 	//the part where the wind speed is rendered
 	windDiv.textContent = "";
 	const windInfo = document.createElement("p");
@@ -189,7 +158,7 @@ function renderData(temperature, weatherCode, weatherCondition, windSpeed) {
 }
 
 async function getWeatherByCode(code) {
-	const response = await fetch("./codes.json");
+	const response = await fetch("src/data/codes.json");
 	const parsed = await response.json();
 	return parsed[code.toString()];
 }
