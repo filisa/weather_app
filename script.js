@@ -1,3 +1,6 @@
+import { getLocation } from "./getLocation.js";
+import { getForecast } from "./forecast.js";
+
 const inputField = document.getElementById("input_field");
 const text = document.getElementById("text");
 const weatherConditionDiv = document.getElementById("weather_condition");
@@ -104,7 +107,6 @@ async function sendAnApiCallForSpecificCity(latitude, longitude, name) {
 			weatherCondition,
 			windSpeed
 		);
-		console.log(weatherCondition);
 		text.textContent = `The current temperature in ${name} is ${temperature}° Celsius, the wind speed is ${windSpeed}m/s. ${weatherCondition}`;
 		locationStatus.textContent = "";
 		return true;
@@ -215,6 +217,13 @@ function createSearchResult(city) {
 		);
 		if (loaded) {
 			weatherDiv.classList.remove("hidden");
+			await getForecast({
+				latitude: city.latitude,
+				longitude: city.longitude,
+				locationStatus,
+				loader,
+				text
+			});
 		}
 	});
 }
@@ -240,57 +249,12 @@ async function getLocationName(latitude, longitude) {
 	);
 }
 
-if (!("geolocation" in navigator)) {
-	locationStatus.textContent = "Geolocation is not available in this browser.";
-} else {
-	locationStatus.textContent = "Getting your location...";
-	loader.classList.remove("hidden");
-	navigator.geolocation.getCurrentPosition(
-		async (position) => {
-			if (citySearchStarted) {
-				loader.classList.add("hidden");
-				return;
-			}
-			const { latitude, longitude } = position.coords;
-			let locationName;
-			try {
-				locationName = await getLocationName(latitude, longitude);
-			} catch (error) {
-				console.error("Could not determine city from location:", error);
-			}
-			if (citySearchStarted) {
-				loader.classList.add("hidden");
-				return;
-			}
-			currentLocation.textContent = locationName
-				? `Your current location: ${locationName}`
-				: `Your current location: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
-			currentLocation.classList.remove("hidden");
-			currentLocation.classList.add("location");
-			const loaded = await sendAnApiCallForSpecificCity(
-				latitude,
-				longitude,
-				locationName || "your location"
-			);
-			if (loaded) {
-				weatherDiv.classList.remove("hidden");
-			}
-		},
-		(error) => {
-			loader.classList.add("hidden");
-			if (error.code === error.PERMISSION_DENIED) {
-				locationStatus.textContent =
-					"Location permission was denied. Allow location access in your browser to see local weather.";
-			} else if (error.code === error.POSITION_UNAVAILABLE) {
-				locationStatus.textContent = "Your location could not be determined.";
-			} else if (error.code === error.TIMEOUT) {
-				locationStatus.textContent =
-					"The location request timed out. Please try again.";
-			} else {
-				locationStatus.textContent =
-					"Could not get your location. Please try again.";
-			}
-		},
-		{ timeout: 10000 }
-	);
-}
+getLocation({
+	locationStatus,
+	loader,
+	isCitySearchStarted: () => citySearchStarted,
+	getLocationName,
+	currentLocation,
+	sendAnApiCallForSpecificCity,
+	weatherDiv
+});

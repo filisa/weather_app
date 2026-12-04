@@ -59,6 +59,7 @@ weather_app/
 ├── codes.json    # Weather-code descriptions
 ├── index.html    # App page
 ├── script.js     # City lookup, weather requests, and rendering
+├── getLocation.js # Geolocation and reverse geocoding flow
 └── styles.css    # App styling
 ```
 

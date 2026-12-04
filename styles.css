@@ -262,3 +262,7 @@ footer {
 .forecast_picture {
 	height: 3vw;
 }
+
+.header {
+	font-size: 0.8rem;
+}
