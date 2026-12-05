@@ -32,11 +32,15 @@ export async function getForecast({ latitude, longitude }) {
 		if (forecastLength === 0) {
 			throw new Error("Forecast response contains no daily values");
 		}
+		const forecastDays = Array.from(
+			{ length: forecastLength },
+			(_, index) => daysArray[index]
+		);
 
 		getDataFromAllArrays(
 			temperatureMaxArray,
 			temperatureMinArray,
-			daysArray,
+			forecastDays,
 			weatherConditionsArray
 		);
 		return true;
@@ -56,7 +60,7 @@ export async function getForecast({ latitude, longitude }) {
 	}
 }
 
-export async function getDataFromAllArrays(
+export function getDataFromAllArrays(
 	temperatureMaxArray,
 	temperatureMinArray,
 	daysArray,
@@ -104,7 +108,12 @@ export async function getDataFromAllArrays(
 			? `${Math.round(temperatureMin)}°C`
 			: "N/A";
 
-		card.append(dayElement, weatherElement, highestTemperature, lowestTemperature);
+		card.append(
+			dayElement,
+			weatherElement,
+			highestTemperature,
+			lowestTemperature
+		);
 		forecastContainer.appendChild(card);
 	}
 }
