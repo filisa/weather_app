@@ -9,8 +9,8 @@
 		<meta name="theme-color" content="#201f1f" />
 		<link rel="manifest" href="manifest.webmanifest" />
 		<link rel="stylesheet" href="styles.css" />
-		<link rel="icon" href="src/images/cloudy.svg" />
-		<link rel="preload" href="images/progress.svg" as="image" />
+		<link rel="icon" href="src/images/rainy.svg" />
+		<link rel="preload" href="src/images/progress.svg" as="image" />
 		<script type="module" src="script.js" defer></script>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +23,12 @@
 		<main id="main">
 			<h1>Weather app</h1>
 
-			<image class="loader" id="loader" src="src/images/loader.svg"></image>
+			<img
+				class="loader"
+				id="loader"
+				src="/src/images/loader.svg"
+				alt="Loading"
+			/>
 			<div class="dropdown" id="dropdown">
 				<input
 					class="input"
@@ -50,22 +55,19 @@
 
 			<!-- NEXT WEEK FORECAST -->
 			<div id="next_week_forecast" class="next_week_forecast">
-				<div id="next_week_forecast__today" class="day">
+				<div id="next_week_forecast__header" class="day">
 					<p class="header" id="next_week_forecast__today__day">Day</p>
-					<p
-						src="images/rainy.svg"
-						id="next_week_forecast__weather__today_condition"
-						class="header"
-					>
+					<p id="next_week_forecast__weather__today_condition" class="header">
 						Weather
 					</p>
 					<p id="next_week_forecast__today__highest-temperature" class="header">
 						highest temperature
 					</p>
-					<p id="next_week_forecast__today__highest-temperature" class="header">
+					<p id="next_week_forecast__today__lowest-temperature" class="header">
 						lowest temperature
 					</p>
 				</div>
+				<div id="next_week_forecast__days"></div>
 			</div>
 		</main>
 		<footer>Made by © Margarita Nikulina | 2026</footer>

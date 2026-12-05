@@ -1,6 +1,7 @@
 import { getLocation } from "./components/getLocation.js";
 import { getForecast } from "./components/forecast.js";
 import { chooseWeatherIcon } from "./components/chooseWeatherIcon.js";
+import { getWeatherByCode } from "./components/getWeatherByCode.js";
 
 const inputField = document.getElementById("input_field");
 const text = document.getElementById("text");
@@ -97,8 +98,20 @@ async function sendAnApiCallForSpecificCity(latitude, longitude, name) {
 			throw new Error(`Response status: ${response.status}`);
 		}
 		const result = await response.json();
-		const temperature = Math.round(result.current.temperature_2m);
-		const windSpeed = Math.round(result.current.wind_speed_10m);
+		//check that we get not null or undefined from the api. Only finite numbers. Checking if it's truthy is not enough.
+		let temperature = result.current.temperature_2m;
+		//temperature can be negative or 0
+		if (!Number.isFinite(temperature)) {
+			throw new Error("Temperature is missing or invalid");
+		}
+		temperature = Math.round(temperature);
+		//wind speed can be 0, but cannot be negative
+		let windSpeed = result.current.wind_speed_10m;
+
+		if (!Number.isFinite(windSpeed) || windSpeed < 0) {
+			throw new Error("Wind speed is missing or invalid");
+		}
+		windSpeed = Math.round(windSpeed);
 		const weatherCondition = await getWeatherByCode(
 			result.current.weather_code
 		);
@@ -115,6 +128,7 @@ async function sendAnApiCallForSpecificCity(latitude, longitude, name) {
 		console.error("Could not load weather data:", error);
 		locationStatus.textContent =
 			"Could not load weather data. Please try again.";
+		locationStatus.classList.add("error");
 		loader.classList.add("hidden");
 		text.textContent = "";
 		return false;
@@ -131,7 +145,7 @@ function renderData(temperature, weatherCode, weatherCondition, windSpeed) {
 	weatherConditionDiv.appendChild(image);
 	text.textContent = weatherCondition;
 	weatherConditionDiv.appendChild(text);
-	chooseWeatherIcon(image, weatherCode);
+	chooseWeatherIcon(text, image, weatherCode);
 	//the part where the wind speed is rendered
 	windDiv.textContent = "";
 	const windInfo = document.createElement("p");
@@ -157,12 +171,6 @@ function renderData(temperature, weatherCode, weatherCondition, windSpeed) {
 	loader.classList.add("hidden");
 }
 
-async function getWeatherByCode(code) {
-	const response = await fetch("src/data/codes.json");
-	const parsed = await response.json();
-	return parsed[code.toString()];
-}
-
 function createSearchResult(city) {
 	const div = document.createElement("div");
 	div.classList.add("location_div");
@@ -184,16 +192,14 @@ function createSearchResult(city) {
 			city.longitude,
 			city.name
 		);
-		if (loaded) {
-			weatherDiv.classList.remove("hidden");
-			await getForecast({
-				latitude: city.latitude,
-				longitude: city.longitude,
-				locationStatus,
-				loader,
-				text
-			});
-		}
+		weatherDiv.classList.remove("hidden");
+		await getForecast({
+			latitude: city.latitude,
+			longitude: city.longitude,
+			locationStatus,
+			loader,
+			text
+		});
 	});
 }
 
@@ -225,5 +231,7 @@ getLocation({
 	getLocationName,
 	currentLocation,
 	sendAnApiCallForSpecificCity,
-	weatherDiv
+	weatherDiv,
+	getForecast,
+	text
 });

@@ -133,6 +133,12 @@ footer {
 	font-size: 3.5rem;
 }
 
+.error {
+	color: #c73025;
+	border-radius: 20px;
+	background-color: #7c09092e;
+}
+
 .dropdown_suggestions_div {
 	height: fit-content;
 	background-color: #9198e5;
@@ -184,6 +190,9 @@ footer {
 
 /* mobile */
 @media (max-width: 450px) {
+	#next_week_forecast__today__day {
+		width: 20vw;
+	}
 	.city_button {
 		font-size: 1.5rem;
 	}
@@ -213,7 +222,7 @@ footer {
 		margin: 2vw;
 		background-color: #2b2b2d;
 		border-radius: 30px;
-		padding-bottom: 1.4vw;
+		padding: 2.5vw;
 	}
 }
 /* desktop */
@@ -269,5 +278,10 @@ footer {
 }
 
 .header {
-	font-size: 0.8rem;
+	font-size: 0.7rem;
+	width: 10vw;
+}
+
+.forecast-error {
+	color: #ffb4b4;
 }

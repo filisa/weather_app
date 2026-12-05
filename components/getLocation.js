@@ -5,7 +5,9 @@ export async function getLocation({
 	getLocationName,
 	currentLocation,
 	sendAnApiCallForSpecificCity,
-	weatherDiv
+	weatherDiv,
+	getForecast,
+	text
 }) {
 	if (!("geolocation" in navigator)) {
 		locationStatus.textContent =
@@ -43,6 +45,13 @@ export async function getLocation({
 				if (loaded) {
 					weatherDiv.classList.remove("hidden");
 				}
+				await getForecast({
+					latitude,
+					longitude,
+					locationStatus,
+					loader,
+					text
+				});
 			},
 			(error) => {
 				loader.classList.add("hidden");
