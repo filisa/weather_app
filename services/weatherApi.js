@@ -4,7 +4,8 @@ import { renderData } from "../components/currentWeather.js";
 //this one takes the name of the city that user entered,
 // and searches the coordinates of this place
 export async function searchCity(input) {
-	const url = `https://geocoding-api.open-meteo.com/v1/search?name=${input}`;
+	const params = new URLSearchParams({ name: input });
+	const url = `https://geocoding-api.open-meteo.com/v1/search?${params}`;
 	try {
 		const response = await fetch(url);
 

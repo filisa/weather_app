@@ -12,6 +12,18 @@ export function chooseWeatherIcon(image, weatherCode) {
 			image.src = "/src/images/fog.svg";
 			break;
 		case 51:
+		case 55:
+		case 53:
+		case 55:
+		case 56:
+		case 57:
+		case 61:
+		case 63:
+		case 65:
+		case 66:
+		case 67:
+		case 81:
+		case 82:
 			image.src = "/src/images/rainy.svg";
 			break;
 		case 71:

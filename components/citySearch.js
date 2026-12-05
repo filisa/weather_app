@@ -7,6 +7,7 @@ const weatherDiv = document.getElementById("weather_div");
 const dropdownSuggestionsDiv = document.getElementById(
 	"dropdown_suggestions_div"
 );
+const dropdown = document.getElementById("dropdown");
 const main = document.getElementById("main");
 const locationStatus = document.getElementById("location_status");
 const currentLocation = document.getElementById("current_location");
@@ -17,12 +18,22 @@ weatherDiv.classList.add("hidden");
 dropdownSuggestionsDiv.classList.add("hidden");
 let delayForTyping;
 let citySearchStarted = false;
+let searchRequestId = 0;
+
+document.addEventListener("pointerdown", (event) => {
+	if (!dropdown.contains(event.target)) {
+		clearTimeout(delayForTyping);
+		searchRequestId++;
+		dropdownSuggestionsDiv.classList.add("hidden");
+	}
+});
 
 export function citySearch() {
 	//if you start typing in input field it will start looking for cities
 	text.textContent = "";
 	citySearchStarted = true;
 	clearTimeout(delayForTyping);
+	const requestId = ++searchRequestId;
 	currentLocation.classList.add("hidden");
 	const errorMessage = document.querySelector(".error-message");
 	if (errorMessage) {
@@ -38,15 +49,19 @@ export function citySearch() {
 		loader.classList.remove("hidden");
 		try {
 			const cities = await searchCity(inputField.value);
-			if (cities) {
-				showDropdownList(cities);
-			} else {
-				dropdownSuggestionsDiv.textContent = "Nothing found, try again.";
+			if (requestId !== searchRequestId) {
+				return;
 			}
+			showDropdownList(cities);
 		} catch {
-			renderErrorMessage();
+			if (requestId === searchRequestId) {
+				renderErrorMessage();
+			}
+		} finally {
+			if (requestId === searchRequestId) {
+				loader.classList.add("hidden");
+			}
 		}
-		loader.classList.add("hidden");
 	}, 400);
 }
 
@@ -59,9 +74,9 @@ export function renderErrorMessage() {
 export function showDropdownList(citiesList) {
 	dropdownSuggestionsDiv.classList.remove("hidden");
 	dropdownSuggestionsDiv.textContent = "";
-	if (!citiesList) {
+	if (!Array.isArray(citiesList) || citiesList.length === 0) {
 		dropdownSuggestionsDiv.textContent = "Nothing found, try again.";
-		loader.classList.add("hidden");
+		return;
 	}
 	citiesList.forEach((item) => {
 		createSearchResult(item);
