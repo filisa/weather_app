@@ -75,7 +75,11 @@ export function createSearchResult(city) {
 	const cityEl = document.createElement("button");
 	cityEl.classList.add("city_button");
 	cityEl.id = `${city.id}`;
-	cityEl.textContent = `${city.name}, ${city.country}`;
+	const cityLabel = `${city.name}, ${city.country}`;
+	cityEl.textContent =
+		cityLabel.length > 29 ? `${cityLabel.slice(0, 26)}...` : cityLabel;
+	cityEl.title = cityLabel;
+	cityEl.setAttribute("aria-label", cityLabel);
 	div.appendChild(cityEl);
 	const btn = document.getElementById(`${city.id}`);
 	btn.addEventListener("click", async function () {

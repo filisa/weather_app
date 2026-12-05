@@ -259,6 +259,10 @@ footer {
 		margin: 2vw;
 		font-size: 1.5rem;
 	}
+	.dropdown_suggestions_div {
+		width: 100%;
+		max-width: 100%;
+	}
 }
 /* desktop */
 @media (min-width: 450px) {
@@ -290,9 +294,6 @@ footer {
 		width: 200px;
 		height: 8vw;
 		font-size: 3rem;
-	}
-	.dropdown_suggestions_div {
-		width: 100%;
 	}
 
 	/* next week forecast */
