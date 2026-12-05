@@ -40,7 +40,8 @@ export async function getLocation({
 				const loaded = await sendAnApiCallForSpecificCity(
 					latitude,
 					longitude,
-					locationName || "your location"
+					locationName || "your location",
+					{ text, locationStatus, loader }
 				);
 				if (loaded) {
 					weatherDiv.classList.remove("hidden");
@@ -71,4 +72,25 @@ export async function getLocation({
 			{ timeout: 10000 }
 		);
 	}
+}
+
+export async function getLocationName(latitude, longitude) {
+	const params = new URLSearchParams({
+		latitude: latitude.toString(),
+		longitude: longitude.toString(),
+		localityLanguage: "en"
+	});
+	const response = await fetch(
+		`https://api.bigdatacloud.net/data/reverse-geocode-client?${params}`
+	);
+	if (!response.ok) {
+		throw new Error(`Reverse geocoding failed: ${response.status}`);
+	}
+	const result = await response.json();
+	return (
+		result.locality ||
+		result.city ||
+		result.principalSubdivision ||
+		result.countryName
+	);
 }
