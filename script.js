@@ -140,15 +140,16 @@ function renderData(temperature, weatherCode, weatherCondition, windSpeed) {
 	weatherConditionDiv.textContent = "";
 	const image = document.createElement("img");
 	image.classList.add("weather_image");
+	image.alt = "an icon representing the weather conditions";
 	const text = document.createElement("span");
 	text.classList.add("text");
 	weatherConditionDiv.appendChild(image);
 	text.textContent = weatherCondition;
 	weatherConditionDiv.appendChild(text);
-	chooseWeatherIcon(text, image, weatherCode);
+	chooseWeatherIcon(image, weatherCode);
 	//the part where the wind speed is rendered
 	windDiv.textContent = "";
-	const windInfo = document.createElement("p");
+	const windInfo = document.createElement("h2");
 	windInfo.textContent = `${windSpeed} m/s`;
 	windInfo.classList.add("wind_info");
 	windDiv.appendChild(windInfo);
@@ -160,7 +161,7 @@ function renderData(temperature, weatherCode, weatherCondition, windSpeed) {
 
 	//the part where temperature is rendered
 	temperatureDiv.textContent = "";
-	const temperatureInfo = document.createElement("p");
+	const temperatureInfo = document.createElement("h2");
 	temperatureInfo.textContent = `${temperature}°C`;
 	temperatureInfo.classList.add("temperature_info");
 	temperatureDiv.appendChild(temperatureInfo);

@@ -1,4 +1,4 @@
-export function chooseWeatherIcon(text, image, weatherCode) {
+export function chooseWeatherIcon(image, weatherCode) {
 	switch (weatherCode) {
 		case 0:
 		case 1:
@@ -29,8 +29,7 @@ export function chooseWeatherIcon(text, image, weatherCode) {
 			image.src = "/src/images/thunder.svg";
 			break;
 		default:
-			image.src = "src/images/error.svg";
-			text.textContent = "no data";
-			console.log("No weather data. ");
+			image.src = "/src/images/error.svg";
+			console.warn(`No icon available for weather code ${weatherCode}.`);
 	}
 }

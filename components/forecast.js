@@ -62,7 +62,7 @@ export async function getDataFromAllArrays(
 		const image = document.createElement("img");
 		image.classList.add("forecast_picture");
 		image.alt = weatherDescription;
-		chooseWeatherIcon(text, image, weatherCode);
+		chooseWeatherIcon(image, weatherCode);
 
 		const highestTemperature = document.createElement("p");
 		highestTemperature.classList.add("forecast_high_temperature");

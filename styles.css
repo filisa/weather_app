@@ -42,17 +42,10 @@ p {
 	margin: 0;
 }
 
-footer {
-	font-size: 0.9rem;
-	margin: 5vw;
-	padding-bottom: 7vw;
-}
-
 .input {
 	color: #e3e3ef;
 	margin: 0;
 	padding: 20px;
-	font-size: 2rem;
 	border-radius: 30px;
 	border: 1px solid rgba(125, 125, 126, 0.631);
 	background-color: #2b2b2d;
@@ -86,18 +79,6 @@ footer {
 	min-height: 0;
 }
 
-.weather_div {
-	background-color: #3d3e46;
-	padding: 4vw;
-	border-radius: 30px;
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	gap: 4vw;
-	color: rgb(46, 44, 68);
-	margin: 2vw;
-}
-
 .card {
 	padding: 2vw;
 	display: flex;
@@ -123,10 +104,6 @@ footer {
 
 .weather_image {
 	height: 90%;
-}
-
-.wind_info {
-	font-size: 3.5rem;
 }
 
 .temperature_info {
@@ -190,6 +167,9 @@ footer {
 
 /* mobile */
 @media (max-width: 450px) {
+	.input {
+		font-size: 2rem;
+	}
 	#next_week_forecast__today__day {
 		width: 20vw;
 	}
@@ -224,19 +204,139 @@ footer {
 		border-radius: 30px;
 		padding: 2.5vw;
 	}
+	.weather_div {
+		background-color: #3d3e46;
+		padding: 4vw;
+		border-radius: 30px;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		gap: 4vw;
+		color: rgb(46, 44, 68);
+		margin: 2vw;
+	}
+	.wind_info {
+		font-size: 1rem;
+	}
+
+	/* next week forecast */
+
+	.next_week_forecast {
+		height: fit-content;
+		background-color: #2b2b2d;
+		width: 94vw;
+		margin: 2vw;
+		border-radius: 30px;
+	}
+
+	.day {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+		background-color: #2121239b;
+		margin: 3vw;
+		border-radius: 20px;
+		padding-right: 5vw;
+		padding-left: 5vw;
+	}
+
+	.forecast_picture {
+		height: 3vw;
+	}
+
+	.header {
+		font-size: 0.7rem;
+		width: 10vw;
+	}
+	footer {
+		font-size: 0.9rem;
+		margin: 5vw;
+		padding-bottom: 7vw;
+	}
+	#current_location {
+		padding: 0;
+		margin: 2vw;
+		font-size: 1.5rem;
+	}
 }
 /* desktop */
 @media (min-width: 450px) {
+	body {
+		font-size: 2rem;
+	}
 	.input {
-		width: 500px;
+		width: 50vw;
+		height: 6vw;
+		font-size: 3rem;
+	}
+	.weather_div {
+		height: 10vw;
+		background-color: #3d3e46;
+		padding: 4vw;
+		border-radius: 30px;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		gap: 4vw;
+		color: rgb(46, 44, 68);
+		margin: 2vw;
+	}
+	.wind_info {
+		font-size: 3rem;
+		margin: 1vw;
 	}
 	.card {
 		width: 200px;
-		height: 200px;
+		height: 8vw;
 		font-size: 3rem;
 	}
 	.dropdown_suggestions_div {
 		width: 100%;
+	}
+
+	/* next week forecast */
+
+	.next_week_forecast {
+		height: fit-content;
+		background-color: #2b2b2d;
+		width: 94vw;
+		margin: 2vw;
+		border-radius: 30px;
+		font-size: 2rem;
+	}
+
+	.day {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+		background-color: #2121239b;
+		margin: 3vw;
+		border-radius: 20px;
+		padding-right: 5vw;
+		padding-left: 5vw;
+	}
+
+	.forecast_picture {
+		height: 3vw;
+	}
+
+	.header {
+		font-size: 0.7rem;
+		width: 10vw;
+		font-size: inherit;
+	}
+
+	footer {
+		font-size: 2rem;
+		margin: 5vw;
+		padding-bottom: 7vw;
+	}
+	#current_location {
+		padding: 0;
+		margin: 1vw;
+		font-size: 3rem;
 	}
 }
 
@@ -245,43 +345,17 @@ footer {
 	color: red;
 }
 
-#current_location {
-	padding: 0;
-	margin: 2vw;
-	font-size: 1.5rem;
-}
-
-/* next week forecast */
-
-.next_week_forecast {
-	height: fit-content;
-	background-color: #2b2b2d;
-	width: 94vw;
-	margin: 2vw;
-	border-radius: 30px;
-}
-
-.day {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: center;
-	background-color: #2121239b;
-	margin: 3vw;
-	border-radius: 20px;
-	padding-right: 5vw;
-	padding-left: 5vw;
-}
-
-.forecast_picture {
-	height: 3vw;
-}
-
-.header {
-	font-size: 0.7rem;
-	width: 10vw;
-}
-
 .forecast-error {
 	color: #ffb4b4;
+}
+
+.visually-hidden {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
 }

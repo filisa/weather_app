@@ -1,5 +1,20 @@
+let weatherCodesPromise;
+
 export async function getWeatherByCode(code) {
-	const response = await fetch("src/data/codes.json");
-	const parsed = await response.json();
-	return parsed[code.toString()];
+	if (!weatherCodesPromise) {
+		weatherCodesPromise = fetch("src/data/codes.json")
+			.then((response) => {
+				if (!response.ok) {
+					throw new Error(`Could not load weather codes: ${response.status}`);
+				}
+				return response.json();
+			})
+			.catch((error) => {
+				weatherCodesPromise = undefined;
+				throw error;
+			});
+	}
+
+	const weatherCodes = await weatherCodesPromise;
+	return weatherCodes[code.toString()];
 }

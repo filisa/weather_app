@@ -30,8 +30,12 @@
 				alt="Loading"
 			/>
 			<div class="dropdown" id="dropdown">
+				<label class="visually-hidden" for="input_field"
+					>Add the name of the city here</label
+				>
 				<input
 					class="input"
+					name="input_field"
 					id="input_field"
 					type="text"
 					placeholder="🔎 Choose your city"
@@ -43,7 +47,7 @@
 			</div>
 			<div class="weather-info">
 				<p id="location_status" role="status" aria-live="polite"></p>
-				<p id="current_location" class="hidden"></p>
+				<h2 id="current_location" class="hidden"></h2>
 				<div id="weather_div" class="weather_div">
 					<div id="weather_condition" class="card"></div>
 					<div id="temperature" class="card"></div>
